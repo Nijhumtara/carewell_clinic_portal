@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinic Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="clinic_dashboard.css">
+    <link rel="stylesheet" href="my_appointment.css">
+  </head>
+  <body>
+    <header>
+      <div class="titleContainer container">
+        <div class="title container">
+          <i class="fa-solid fa-square-plus"></i>
+          <h2>carewell</h2>
+        </div>
+        <p>CLINIC WORKSPACE</p>
+      </div>
+      <nav class="navBar">
+        <ul class="container">
+          <li>
+            <a href="clinic_dashboard.html" class="nav-link"
+              >Clinic dashboard</a
+            >
+          </li>
+        </ul>
+      </nav>
+      <div class="header-info-container container">
+        <i class="fa-regular fa-bell"></i>
+        <p class="short-form container">JL</p>
+        <span>Jamie Lee</span>
+        <p class="log-out">Log Out</p>
+      </div>
+    </header>
+    <main>
+      <section class="top-section container">
+        <div class="headingContainer">
+          <p class="para1">CAREWELL CLINIC · STAFF WORKSPACE</p>
+          <h1 class="heading">A clear view of your day</h1>
+          <span class="para2"
+            >Welcome back, Jamie. Here’s how the clinic is looking today.</span
+          >
+        </div>
+        <div class="date-chip">
+          <i class="fa-regular fa-calendar-days"></i>
+          <span id="today-date"></span>
+        </div>
+      </section>
+        
+      <!-- ================= Four summary cards (numbers filled by JS) ================= -->
+      <section class="stats" aria-label="Today at a glance">
+        <article class="stat">
+          <div class="stat-head">
+            <p>Appointments today</p>
+            <i class="fa-regular fa-calendar-days stat-icon blue"></i>
+          </div>
+          <p class="stat-value" id="stat-total"></p>
+          <p class="stat-sub" id="stat-total-sub"></p>
+        </article>
+ 
+        <article class="stat">
+          <div class="stat-head">
+            <p>Completed</p>
+            <i class="fa-regular fa-circle-check stat-icon green"></i>
+          </div>
+          <p class="stat-value" id="stat-completed"></p>
+          <p class="stat-sub" id="stat-completed-sub"></p>
+        </article>
+ 
+        <article class="stat">
+          <div class="stat-head">
+            <p>Elevated no-show risk</p>
+            <i class="fa-regular fa-flag stat-icon amber"></i>
+          </div>
+          <p class="stat-value" id="stat-risk"></p>
+          <p class="stat-sub" id="stat-risk-sub"></p>
+        </article>
+ 
+        <article class="stat">
+          <div class="stat-head">
+            <p>Last week’s no-shows</p>
+            <i class="fa-solid fa-chart-line stat-icon purple"></i>
+          </div>
+          <p class="stat-value" id="stat-rate"></p>
+          <p class="stat-sub" id="stat-rate-sub"></p>
+        </article>
+      </section>
+ 
+      <!-- ================= Schedule (left) and side cards (right) ================= -->
+      <div class="content">
+        <section class="card schedule">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Today’s schedule</h2>
+              <p class="small muted" id="schedule-sub"></p>
+            </div>
+            <button class="btn-outline" type="button">
+              <i class="fa-solid fa-angle-down"></i>
+              All doctors
+            </button>
+          </div>
+ 
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Patient</th>
+                  <th scope="col">Doctor / Visit</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">No-show risk</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <!-- The six rows are built by dashboard.js -->
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+ 
+          <div class="card-foot" id="schedule-foot"></div>
+        </section>
+ 
+        <aside class="side">
+          <section class="card side-card">
+            <h2 class="card-title">No-show rate</h2>
+            <p class="small muted">By week · Last 6 completed weeks</p>
+ 
+            <div class="rate-row">
+              <span class="rate-value" id="rate-value"></span>
+              <span class="delta" id="rate-delta"></span>
+            </div>
+ 
+            <div class="chart" id="chart"></div>
+            <p class="small muted" id="rate-caption"></p>
+          </section>
+ 
+          <section class="card side-card" id="outreach">
+            <h2 class="outreach-title">
+              <i class="fa-regular fa-bell"></i>
+              A little outreach helps
+            </h2>
+            <p class="outreach-text" id="outreach-text"></p>
+            <button class="btn-outline btn-block" id="reminder-btn" type="button">
+              <i class="fa-regular fa-paper-plane"></i>
+              Send visit reminder
+            </button>
+          </section>
+        </aside>
+      </div>
+        <div class="emergencies container">
+          <i class="fa-regular fa-circle-check"></i>
+          <p>
+            No-show risk supports outreach, not care decisions. Green = low,
+            yellow = medium, red = high. Risk is separate from appointment
+            status.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>© 2026 Carewell Clinic. Care made simpler.</p>
+      <div>
+        <a href="#">Privacy policy</a>
+        <a href="#">Contact Support</a>
+      </div>
+    </footer>
+    <script src="index.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

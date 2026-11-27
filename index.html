@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareWell</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="titleContainer container">
+        <div class="title container">
+          <i class="fa-solid fa-square-plus"></i>
+          <h2>carewell</h2>
+        </div>
+        <p>PATIENT PORTAL</p>
+      </div>
+      <nav class="navBar">
+        <ul class="container">
+          <li><a href="index.html" class="nav-link">Book Appointment</a></li>
+          <li>
+            <a href="my_appointment.html" class="nav-link">My Appointments</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-info-container container">
+        <i class="fa-regular fa-bell"></i>
+        <p class="short-form container">AM</p>
+        <span>Alex Morgan</span>
+        <p class="log-out">Log Out</p>
+      </div>
+    </header>
+    <main>
+      <div class="headingContainer">
+        <p class="para1">LET"S FIND A TIME FOR YOU</p>
+        <h1 class="heading">Book an appointment</h1>
+        <span class="para2"
+          >Choose your doctor and a time that works for your day</span
+        >
+      </div>
+      <section id="booking_section" class="container">
+        <div id="care-container" class="container">
+          <div class="booking-container">
+            <div id="box1" class="titleBox">
+              <span class="container">1</span>
+              <h3>Choose your care</h3>
+            </div>
+            <div id="box2">
+              <div class="dr-name">
+                <label for="doctor_list">Doctor</label>
+                <select name="doctor_list" id="doctor_list"></select>
+              </div>
+              <div class="visit-type">
+                <label for="visit_type_list">Visit Type</label>
+                <select name="visit_type_list" id="visit_type_list"></select>
+              </div>
+            </div>
+          </div>
+          <div id="pick_date_time_container" class="booking-container">
+            <div>
+              <div class="titleBox" id="box3">
+                <span class="container">2</span>
+                <h3>Pick a date & time</h3>
+              </div>
+              <div id="pick-date-time" class="layout">
+                <!-- LEFT: calendar -->
+                <div>
+                  <div class="cal-head container">
+                    <p class="cal-title" id="month-title">October 2026</p>
+                    <div class="nav container">
+                      <button id="prev" aria-label="Previous month">
+                        <i class="fa-solid fa-angle-left"></i>
+                      </button>
+                      <button id="next" aria-label="Next month">
+                        <i class="fa-solid fa-angle-right"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="grid" id="calendar"></div>
+                  <p class="tz-note">All times in Eastern Time (ET)</p>
+                </div>
+                <!-- RIGHT: time slots -->
+                <div>
+                  <h2 id="slots-title"></h2>
+                  <p id="slots-meta"></p>
+                  <p class="section-label">Morning &amp; afternoon</p>
+
+                  <div id="slots"></div>
+                  <p class="legend">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Crossed-out times are already booked.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="your-appointment" class="container">
+          <h3>Your Appointment</h3>
+          <div id="appointment-container" class="container">
+            <span class="short-form container">SC</span>
+            <div id="name-specialist">
+              <p>Dr. Sarah Chen</p>
+              <span>General Medicine</span>
+            </div>
+          </div>
+          <div id="details-container">
+            <div class="details-container container">
+              <i class="fa-regular fa-calendar-days"></i>
+              <div>
+                <p>Thursday, October 15, 2026</p>
+                <span>9:30–10:00 AM (ET)</span>
+              </div>
+            </div>
+            <div class="details-container container">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <p>Carewell Clinic</p>
+                <span>120 Oak Street, Suite 200</span>
+              </div>
+            </div>
+            <div class="details-container container">
+              <i class="fa-solid fa-stethoscope"></i>
+              <div>
+                <p>In-person consultation</p>
+                <span>30 minutes · General checkup</span>
+              </div>
+            </div>
+          </div>
+          <div class="container">
+            <div class="note container">
+              <h5>No payment needed to book</h5>
+              <p>
+                Bring your insurance card and photo ID. Any copay is collected
+                at your visit.
+              </p>
+            </div>
+          </div>
+          <div class="container" id="your-appointment-button">
+            <button>
+              <i class="fa-solid fa-check"></i>
+              Confirm appointment
+            </button>
+          </div>
+          <p class="last-note">
+            Plans change. You can reschedule or cancel up to 24 hours before
+            your visit.
+          </p>
+        </div>
+      </section>
+      <section id="query_section">
+        <div class="booking-container div1">
+          <label for="feedback"
+            >Anything you'd like us to know?(optional)</label
+          >
+          <textarea name="feedback" id="feedback" placeholder="Briefly tell us the reason for your visit."></textarea>
+        </div>
+        <div class="emergencies container">
+          <i class="fa-solid fa-circle-info"></i>
+          <p>
+            For medical emergencies, call 911. For booking help, call (212)
+            555-0140.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>© 2026 Carewell Clinic. Care made simpler.</p>
+      <div class="container">
+        <a href="#">Privacy policy</a>
+        <a href="#">Contact Support</a>
+      </div>
+    </footer>
+    <script src="index.js"></script>
+  </body>
+</html>

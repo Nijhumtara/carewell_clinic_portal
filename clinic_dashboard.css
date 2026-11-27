@@ -1,0 +1,200 @@
+.page-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+ 
+.eyebrow {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #2468D4;
+}
+ 
+h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.welcome { margin-top: 10px; font-size: 15px; color: var(--muted); }
+ 
+.date-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 1px solid #E0E8F1;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.date-chip i { color: #2468D4; }
+ 
+/* ---------- 4. Summary cards ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* four equal columns */
+  gap: 20px;
+  margin: 32px 0;
+}
+ 
+.stat {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #E0E8F1;
+  border-radius: 12px;
+}
+ 
+.stat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #63758A;
+}
+ 
+.stat-icon { font-size: 16px;; }
+.stat-icon.blue { color: #2468D4; }
+.stat-icon.green { color: green; }
+.stat-icon.amber { color: #916713; }
+.stat-icon.purple { color:purple; }
+ 
+.stat-value { margin: 14px 0 12px; font-size: 32px; font-weight: 600; line-height: 1; }
+.stat-sub { font-size: 12px; color: #63758A; }
+ 
+/* ---------- 5. Two-column content ---------- */
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 344px;   /* schedule grows, side column is fixed */
+  gap: 24px;
+  align-items: start;
+}
+ 
+.card {
+  background: #fff;
+  border: 1px solid #E0E8F1;
+  border-radius: 12px;
+  overflow: hidden;   /* clips the table's corners to the rounded border */
+}
+ 
+.card-title { font-size: 18px; font-weight: 600; }
+ 
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 20px 20px;
+}
+.card-head .small { margin-top: 4px; }
+ 
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 1px solid #E0E8F1;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #2468D4;
+  cursor: pointer;
+}
+.btn-outline:hover:not(:disabled) { background: #e0e8f1; }
+.btn-outline:disabled { color: var(--green); cursor: default; }
+.btn-block { width: 100%; justify-content: center; padding: 14px; }
+ 
+/* ---------- 6. Schedule table ---------- */
+.table-wrap { overflow-x: auto; }   /* sideways scroll on small screens */
+ 
+table { width: 100%; min-width: 760px; border-collapse: collapse; }
+ 
+th {
+  padding: 14px 20px;
+  background: var(--head-bg);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #63758A;
+}
+ 
+th:nth-child(1) { width: 110px; }
+th:nth-child(3) { width: 210px; }
+th:nth-child(4) { width: 130px; }
+th:nth-child(5) { width: 130px; }
+th:nth-child(6) { width: 56px; }
+ 
+td {
+  height: 86px;
+  padding: 0 20px;
+  border-top: 1px solid #E0E8F1;
+  vertical-align: middle;
+}
+ 
+.name { display: block; font-weight: 500; }
+.sub  { display: block; margin-top: 4px; font-size: 12px; color: #63758A; }
+ 
+/* Risk pills */
+.risk::before {          /* the small dot before the word */
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.risk.low    { background: #EAF6EF; color: #22764D; }
+.risk.medium { background: #FFF4D5; color: #916713; }
+.risk.high   { background: #FDEDED;   color: #B74545; }
+ 
+.row-menu {
+  padding: 8px;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: #63758A;
+  cursor: pointer;
+}
+.row-menu:hover { background: #f3f6fb; }
+ 
+.card-foot {
+  padding: 16px 20px;
+  border-top: 1px solid #E0E8F1;
+  font-size: 12px;
+  color: #63758A;
+}
+ 
+/* ---------- 7. Right column ---------- */
+.side { display: flex; flex-direction: column; gap: 20px; }
+.side-card { padding: 24px; }
+.side-card .small { margin-top: 4px; }
+ 
+.rate-row { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+.rate-value { font-size: 40px; font-weight: 600; line-height: 1; }
+ 
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #EAF6EF;
+  color: #22764D;
+  font-size: 12px;
+  font-weight: 600;
+}
+.delta.worse { background: #FDEDED; color: #B74545; }
+ 
+.chart { margin-bottom: 14px; }
+.chart svg { display: block; width: 100%; height: auto; }
+ 
+.outreach-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.outreach-title i { color: #2468D4; }
+.outreach-text { margin: 12px 0 18px; line-height: 1.5; color: #63758A; }
+ 

@@ -1,0 +1,252 @@
+/* ---------- 1. Home ---------- */
+.top-section {
+  justify-content: space-between;
+}
+#add-btn {
+  padding: 10px;
+  background-color: #2468d4;
+  color: white;
+  border-radius: 5px;
+  outline: none;
+  border: none;
+}
+/* ---------- 2. Middle Section ---------- */
+#middle-section {
+  height: auto;
+  justify-content: space-between;
+  padding: 20px;
+  background-color: #eaf2ff;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+#hero-section {
+  column-gap: 20px;
+}
+#hero-section i {
+  padding: 10px 12px;
+  border-radius: 5px;
+  background-color: white;
+  color: #2468d4;
+}
+#box1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  row-gap: 10px;
+}
+#box1 p {
+  font-size: 16px;
+  font-weight: 600;
+}
+#box1 span {
+  font-size: 14px;
+  font-weight: 400;
+  color: #63758a;
+}
+#box2 {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  column-gap: 5px;
+  color: #2468d4;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------- 3. Tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #e0e8f1;
+  margin-bottom: 20px;
+}
+
+.tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0 0 12px;
+  margin-bottom: -1px; /* sits on top of the container border */
+  color: #63758a;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #1b2433;
+}
+
+.tab[aria-selected="true"] {
+  color: #2468d4;
+  font-weight: 600;
+  border-bottom-color: #2468d4;
+}
+
+/* ---------- 4. Card + table ---------- */
+.card {
+  background: #ffffff;
+  border: 1px solid #e0e8f1;
+  border-radius: 14px;
+  overflow: hidden; /* clips the table corners to the radius */
+}
+
+.table-wrap {
+  overflow-x: auto;
+} /* scrolls sideways on small screens */
+
+table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+th {
+  background: #f5f8fc;
+  color: #63758a;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 14px 16px;
+}
+
+td {
+  padding: 20px 16px;
+  border-top: 1px solid #e0e8f1;
+  vertical-align: middle;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 24px;
+}
+th:last-child,
+td:last-child {
+  padding-right: 24px;
+  text-align: right;
+}
+
+/* ---------- 5. Cell contents ---------- */
+.doctor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center; /* centers the initials */
+  border-radius: 50%;
+  background: #eaf2ff;
+  color: #2468d4;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 500;
+}
+.visit {
+  font-size: 14px;
+  font-weight: 500;
+}
+.sub {
+  color: #63758a;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.date {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---------- 6. Status pills ---------- */
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px; /* fully rounded ends */
+  font-size: 11px;
+  font-weight: 600;
+}
+.pill.confirmed {
+  background: #eaf2ff;
+  color: #2468d4;
+}
+.pill.pending {
+  background: #fff4d5;
+  color: #916713;
+}
+.pill.completed {
+  background: #eaf6ef;
+  color: #22764d;
+}
+.pill.cancelled {
+  background: #f5f8fc;
+  color: #63758a;
+}
+
+/* ---------- 7. Buttons ---------- */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.btn-outline {
+  background: #fff;
+  border: 1px solid #eaf2ff;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #2468d4;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: #eaf2ff;
+}
+
+.btn-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #b74545;
+  cursor: pointer;
+}
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.archived {
+  font-size: 14px;
+  font-weight: 500;
+  color: #63758a;
+}
+
+/* keyboard focus must stay visible */
+.tab:focus-visible,
+.btn-outline:focus-visible,
+.btn-link:focus-visible {
+  outline: 2px solid #2468d4;
+  outline-offset: 2px;
+}
+
+/* ---------- 8. Footer ---------- */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  border-top: 1px solid #eaf2ff;
+  color: #63758a;
+  font-size: 12px;
+}
