@@ -1,0 +1,48 @@
+{
+  "modelVersion": "gradient_boosting-20261214",
+  "features": [
+    "leadDays",
+    "weekday",
+    "age",
+    "prevAppointments",
+    "prevNoShows"
+  ],
+  "thresholds": {
+    "high": 0.3319791150570539,
+    "medium": 0.22644354602286842
+  },
+  "validation": {
+    "logistic_regression": {
+      "roc_auc": 0.6704,
+      "pr_auc": 0.3101
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.7279,
+      "pr_auc": 0.3503
+    }
+  },
+  "test": {
+    "roc_auc": 0.7284,
+    "pr_auc": 0.3527
+  },
+  "test_base_rate": 0.2013,
+  "test_bands": {
+    "low": {
+      "share": 0.5,
+      "no_show_rate": 0.09
+    },
+    "medium": {
+      "share": 0.305,
+      "no_show_rate": 0.273
+    },
+    "high": {
+      "share": 0.195,
+      "no_show_rate": 0.373
+    }
+  },
+  "rows": {
+    "train": 66256,
+    "validation": 22231,
+    "test": 22035
+  }
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create account · Carewell</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="register.css" />
+  </head>
+  <body>
+    <header class="auth-header">
+      <div class="titleContainer container">
+        <div class="title container">
+          <i class="fa-solid fa-square-plus"></i>
+          <h2>carewell</h2>
+        </div>
+        <p>PATIENT & STAFF PORTAL</p>
+      </div>
+      <div class="header-info-container container">
+        <a href="#" class="help">Help & support</a>
+        <a href="login.html" class="log-in">Log in</a>
+      </div>
+    </header>
+
+    <main class="auth">
+      <!-- LEFT: welcome panel -->
+      <section class="auth-hero">
+        <h5 class="eyebrow">YOUR HEALTH, A LITTLE SIMPLER</h5>
+        <h1 class="hero-title">Better care begins with a connection.</h1>
+        <p class="hero-text">
+          Book with a doctor you trust. Manage your visits. Make more room for
+          feeling well.
+        </p>
+        <img
+          class="hero-image"
+          src="images/Care photograph.png"
+          alt="A doctor talking with a patient in a bright clinic room"
+        />
+        <ul class="features">
+          <li>
+            <i class="fa-solid fa-stethoscope"></i>
+            <p>Trusted doctors</p>
+          </li>
+          <li>
+            <i class="fa-regular fa-calendar-check"></i>
+            <p>Easy scheduling</p>
+          </li>
+          <li>
+            <i class="fa-solid fa-shield-halved"></i>
+            <p>Private & secure</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- RIGHT: the form -->
+      <section class="auth-form-wrap">
+        <div class="auth-form">
+          <h5 class="eyebrow">JOIN CAREWELL</h5>
+          <h1 class="form-title">Your care, connected</h1>
+          <p class="form-sub">Create your account. We’ll handle the rest.</p>
+
+          <p id="register-message" class="message" role="alert" hidden></p>
+
+          <form id="register-form" novalidate>
+            <!-- Role picker: two cards, one radio button each -->
+            <fieldset class="role-picker">
+              <legend>I’m joining as a</legend>
+              <div class="role-options">
+                <label class="role-card">
+                  <input type="radio" name="role" value="patient" checked />
+                  <i class="fa-regular fa-user"></i>
+                  <span class="role-title">Patient</span>
+                  <span class="role-sub">Book and manage care</span>
+                </label>
+                <label class="role-card">
+                  <input type="radio" name="role" value="staff" />
+                  <i class="fa-solid fa-stethoscope"></i>
+                  <span class="role-title">Clinic staff</span>
+                  <span class="role-sub">Manage clinic visits</span>
+                </label>
+              </div>
+              <p class="hint">Clinic staff? Use your clinic-issued email to register.</p>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="first-name">First name</label>
+                <input type="text" name="first-name" id="first-name" placeholder="Alex" autocomplete="given-name" />
+              </div>
+              <div class="field">
+                <label for="last-name">Last name</label>
+                <input type="text" name="last-name" id="last-name" placeholder="Morgan" autocomplete="family-name" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <div class="input-icon">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" name="email" id="email" placeholder="alex.morgan@email.com" autocomplete="email" />
+              </div>
+            </div>
+
+            <!-- Patients only (hidden when "Clinic staff" is chosen).
+                 Phone is used for SMS reminders, date of birth for the no-show model (age). -->
+            <div class="field-row patient-only">
+              <div class="field">
+                <label for="phone">Phone number</label>
+                <input type="tel" name="phone" id="phone" placeholder="(212) 555-0123" autocomplete="tel" />
+              </div>
+              <div class="field">
+                <label for="date-of-birth">Date of birth</label>
+                <input type="date" name="date-of-birth" id="date-of-birth" autocomplete="bday" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" id="password" placeholder="••••••••••••" autocomplete="new-password" />
+                <button type="button" class="toggle-password" aria-label="Show password">
+                  <i class="fa-regular fa-eye-slash"></i>
+                </button>
+              </div>
+              <p class="hint">Use at least 8 characters, including a number.</p>
+            </div>
+
+            <div class="field">
+              <label for="confirm-password">Confirm password</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="confirm-password" id="confirm-password" placeholder="••••••••••••" autocomplete="new-password" />
+                <button type="button" class="toggle-password" aria-label="Show password">
+                  <i class="fa-regular fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+
+            <label class="checkbox">
+              <input type="checkbox" name="agreement" id="agreement" />
+              <span>I agree to the <a href="#">Terms of service</a> and <a href="#">Privacy policy</a>.</span>
+            </label>
+
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-arrow-right-long"></i>
+              Create account
+            </button>
+
+            <p class="switch">
+              Already have an account?
+              <a href="login.html">Log in</a>
+            </p>
+          </form>
+
+          <!-- Staff only: shown instead of the form after a staff account is created -->
+          <div id="check-email" class="notice-card" hidden>
+            <i class="fa-regular fa-envelope"></i>
+            <p class="notice-title">Check your clinic email</p>
+            <p>
+              We sent a verification link to your clinic email. Click it within
+              24 hours to activate your staff account, then log in.
+            </p>
+            <a href="login.html" class="btn-primary">Go to log in</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="auth-footer">
+      <p>© 2026 Carewell Clinic. Care made simpler.</p>
+      <div>
+        <a href="#">Privacy policy</a>
+        <a href="#">Contact support</a>
+      </div>
+    </footer>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

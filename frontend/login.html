@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in · Carewell</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Login shares the Register page's styles -->
+    <link rel="stylesheet" href="register.css" />
+  </head>
+  <body>
+    <header class="auth-header">
+      <div class="titleContainer container">
+        <div class="title container">
+          <i class="fa-solid fa-square-plus"></i>
+          <h2>carewell</h2>
+        </div>
+        <p>PATIENT & STAFF PORTAL</p>
+      </div>
+      <div class="header-info-container container">
+        <a href="#" class="help">Help & support</a>
+        <a href="register.html" class="log-in">Create account</a>
+      </div>
+    </header>
+
+    <main class="auth">
+      <!-- LEFT: welcome panel -->
+      <section class="auth-hero">
+        <h5 class="eyebrow">YOUR HEALTH, A LITTLE SIMPLER</h5>
+        <h1 class="hero-title">A healthier day starts here.</h1>
+        <p class="hero-text">
+          Book with a doctor you trust. Manage your visits. Make more room for
+          feeling well.
+        </p>
+        <img
+          class="hero-image"
+          src="images/Care photograph.png"
+          alt="A doctor talking with a patient in a bright clinic room"
+        />
+        <ul class="features">
+          <li>
+            <i class="fa-solid fa-stethoscope"></i>
+            <p>Trusted doctors</p>
+          </li>
+          <li>
+            <i class="fa-regular fa-calendar-check"></i>
+            <p>Easy scheduling</p>
+          </li>
+          <li>
+            <i class="fa-solid fa-shield-halved"></i>
+            <p>Private & secure</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- RIGHT: the form, centred vertically -->
+      <section class="auth-form-wrap center">
+        <div class="auth-form">
+          <h5 class="eyebrow">WELCOME TO CAREWELL</h5>
+          <h1 class="form-title">Good to see you again</h1>
+          <p class="form-sub">Log in to take the next step in your care.</p>
+
+          <!-- Messages: filled by auth.js (e.g. after clicking the email verification link) -->
+          <p id="login-message" class="message" role="status" hidden></p>
+
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="email">Email address</label>
+              <div class="input-icon">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" name="email" id="email" placeholder="alex.morgan@email.com" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" id="password" placeholder="••••••••••••" autocomplete="current-password" />
+                <button type="button" class="toggle-password" aria-label="Show password">
+                  <i class="fa-regular fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox">
+                <input type="checkbox" name="remember-me" id="remember-me" checked />
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-arrow-right-long"></i>
+              Log in
+            </button>
+
+            <p class="switch">
+              New to Carewell?
+              <a href="register.html">Create an account</a>
+            </p>
+          </form>
+
+          <div class="info-box">
+            <i class="fa-solid fa-shield-halved"></i>
+            <p>One secure login for patients and clinic staff. We’ll take you to the right workspace.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="auth-footer">
+      <p>© 2026 Carewell Clinic. Care made simpler.</p>
+      <div>
+        <a href="#">Privacy policy</a>
+        <a href="#">Contact support</a>
+      </div>
+    </footer>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

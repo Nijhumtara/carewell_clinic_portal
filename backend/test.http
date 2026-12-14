@@ -1,0 +1,109 @@
+### 1. Register a patient
+POST http://localhost:5000/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Alex",
+  "lastName": "Morgan",
+  "email": "alex@test.com",
+  "password": "secret123",
+  "role": "patient",
+  "acceptTerms": true,
+  "phone": "2125550123",
+  "dateOfBirth": "1995-04-10"
+}
+
+### 2. Log in
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "alex@test.com",
+  "password": "secret123",
+  "rememberMe": true
+}
+
+### 3. Who am I? (paste the token from step 2 after "Bearer ")
+GET http://localhost:5000/auth/me
+Authorization: Bearer PASTE_TOKEN_HERE
+
+### 4. Wrong password (should fail with 401)
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "alex@test.com",
+  "password": "wrongpass1"
+}
+
+### ---------- Step 2: doctors ----------
+### 5. List doctors (copy one _id for the next requests)
+GET http://localhost:5000/doctors
+
+### 6. Free times for a month
+GET http://localhost:5000/doctors/PASTE_DOCTOR_ID/availability?month=2026-12
+
+### ---------- Step 3: appointments (patient token) ----------
+### 7. Book (startsAt = a slot's startsAt from request 6)
+POST http://localhost:5000/appointments
+Authorization: Bearer PASTE_PATIENT_TOKEN
+Content-Type: application/json
+
+{
+  "doctorId": "PASTE_DOCTOR_ID",
+  "visitType": "General checkup",
+  "startsAt": "PASTE_SLOT_STARTSAT",
+  "notes": "Cough for two weeks"
+}
+
+### 8. My appointments
+GET http://localhost:5000/appointments/mine
+Authorization: Bearer PASTE_PATIENT_TOKEN
+
+### 9. Reschedule (same doctor, new slot)
+PATCH http://localhost:5000/appointments/PASTE_APPOINTMENT_ID/reschedule
+Authorization: Bearer PASTE_PATIENT_TOKEN
+Content-Type: application/json
+
+{ "startsAt": "PASTE_OTHER_SLOT_STARTSAT" }
+
+### 10. Cancel
+PATCH http://localhost:5000/appointments/PASTE_APPOINTMENT_ID/cancel
+Authorization: Bearer PASTE_PATIENT_TOKEN
+
+### ---------- Step 4: staff (log in as staff@carewell.clinic / Staff12345 after `npm run seed`) ----------
+### 11. Staff login
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{ "email": "staff@carewell.clinic", "password": "Staff12345" }
+
+### 12. Today's schedule (or ?date=2026-12-09)
+GET http://localhost:5000/staff/schedule
+Authorization: Bearer PASTE_STAFF_TOKEN
+
+### 13. No-show reports
+GET http://localhost:5000/staff/reports
+Authorization: Bearer PASTE_STAFF_TOKEN
+
+### 14. Mark outcome (only after the visit started)
+PATCH http://localhost:5000/appointments/PASTE_APPOINTMENT_ID/outcome
+Authorization: Bearer PASTE_STAFF_TOKEN
+Content-Type: application/json
+
+{ "status": "no_show" }
+
+### 15. Send reminder
+POST http://localhost:5000/appointments/PASTE_APPOINTMENT_ID/reminder
+Authorization: Bearer PASTE_STAFF_TOKEN
+
+### ---------- Step 5: ML service directly ----------
+### 16. Model info
+GET http://127.0.0.1:8000/health
+
+### 17. Predict
+POST http://127.0.0.1:8000/predict
+X-Api-Key: change-me-too
+Content-Type: application/json
+
+{ "leadDays": 14, "weekday": 0, "age": 27, "prevAppointments": 2, "prevNoShows": 1 }
