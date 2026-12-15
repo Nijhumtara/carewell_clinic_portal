@@ -17,7 +17,7 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "luxon": "^3.7.2",
-    "mongoose": "^8.8.0",
+    "mongoose": "^9.13.5",
     "nodemailer": "^10.6.4"
   }
 }
