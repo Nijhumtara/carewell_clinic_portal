@@ -1,8 +1,13 @@
 // Shared by every page: talks to the backend and keeps the login.
 // Load it BEFORE the page's own script:  <script src="api.js"></script>
 
-// Where the Express backend runs (backend/.env PORT)
-const API_BASE = "http://localhost:5000";
+// Where the Express backend runs.
+// On your computer (Live Server) it uses localhost; on the live site it uses the deployed backend.
+// After deploying the backend, put its URL here:
+const LIVE_API = "https://carewell-api.onrender.com";
+const API_BASE = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ? "http://localhost:5000"
+  : LIVE_API;
 
 // ---------- 1. Login token ----------
 // "Remember me" -> localStorage (survives closing the browser), otherwise sessionStorage.

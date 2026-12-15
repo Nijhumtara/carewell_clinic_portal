@@ -40,7 +40,7 @@ async function scoreRisk(features) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Api-Key': process.env.ML_API_KEY || '' },
       body: JSON.stringify(features),
-      signal: AbortSignal.timeout(2000),
+      signal: AbortSignal.timeout(Number(process.env.ML_TIMEOUT_MS) || 2000),
     });
     if (!res.ok) {
       console.warn(`ML service answered ${res.status}`);
